@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secret Treehouse Diary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-forest">
+  <!-- Decorative floating sky/treehouse background doodles -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <svg class="bg-doodle bg-sun" viewBox="0 0 120 120">
+      <g stroke="#2B2D42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="60" y1="6" x2="60" y2="20" />
+        <line x1="60" y1="100" x2="60" y2="114" />
+        <line x1="6" y1="60" x2="20" y2="60" />
+        <line x1="100" y1="60" x2="114" y2="60" />
+        <line x1="22" y1="22" x2="32" y2="32" />
+        <line x1="88" y1="88" x2="98" y2="98" />
+        <line x1="98" y1="22" x2="88" y2="32" />
+        <line x1="32" y1="88" x2="22" y2="98" />
+        <circle cx="60" cy="60" r="30" fill="#FFD166" />
+        <circle cx="50" cy="55" r="3.2" fill="#2B2D42" stroke="none" />
+        <circle cx="70" cy="55" r="3.2" fill="#2B2D42" stroke="none" />
+        <circle cx="44" cy="63" r="4" fill="#FF6B6B" stroke="none" opacity="0.65" />
+        <circle cx="76" cy="63" r="4" fill="#FF6B6B" stroke="none" opacity="0.65" />
+        <path d="M51 66 Q60 75 69 66" fill="none" stroke="#2B2D42" stroke-width="3.5" />
+      </g>
+    </svg>
+    <svg class="bg-doodle bg-cloud-1" viewBox="0 0 180 95">
+      <path d="M35 76 H142 C158 76 168 65 168 52 C168 39 158 29 144 29 C140 15 126 6 110 6 C95 6 82 14 76 26 C70 21 62 19 53 20 C39 21 29 33 29 46 C18 48 10 56 10 64 C10 72 20 76 35 76 Z" fill="#FFFDF7" stroke="#2B2D42" stroke-width="4" stroke-linejoin="round" />
+    </svg>
+    <svg class="bg-doodle bg-cloud-2" viewBox="0 0 160 85">
+      <path d="M30 68 H128 C142 68 150 58 150 47 C150 36 141 27 129 27 C124 14 112 6 98 6 C85 6 73 14 68 25 C62 21 55 19 47 20 C35 21 26 32 26 44 C17 46 10 53 10 60 C10 65 18 68 30 68 Z" fill="#FFFDF7" stroke="#2B2D42" stroke-width="4" stroke-linejoin="round" />
+    </svg>
+    <svg class="bg-doodle bg-star-1" viewBox="0 0 64 64">
+      <polygon points="32,4 40,22 60,24 45,38 49,58 32,48 15,58 19,38 4,24 24,22" fill="#FFD166" stroke="#2B2D42" stroke-width="4" stroke-linejoin="round" />
+    </svg>
+    <svg class="bg-doodle bg-star-2" viewBox="0 0 64 64">
+      <polygon points="32,4 40,22 60,24 45,38 49,58 32,48 15,58 19,38 4,24 24,22" fill="#FF6B6B" stroke="#2B2D42" stroke-width="4" stroke-linejoin="round" />
+    </svg>
+  </div>
+
+  <!-- =========================================================
+       VIEW 1: SECRET PADLOCK TREEHOUSE DOOR (LOCK SCREEN)
+       ========================================================= -->
+  <main id="lockScreen" class="screen lock-screen active" aria-label="Secret Treehouse Lock Screen">
+    <div class="treehouse-frame">
+      <!-- Leafy Canopy Top -->
+      <div class="treehouse-leaves" aria-hidden="true">
+        <span class="leaf-puff leaf-1"></span>
+        <span class="leaf-puff leaf-2"></span>
+        <span class="leaf-puff leaf-3"></span>
+        <span class="leaf-puff leaf-4"></span>
+        <span class="leaf-puff leaf-5"></span>
+      </div>
+
+      <!-- Wooden Sign -->
+      <div class="wood-sign">
+        <span class="nail nail-left"></span>
+        <span class="nail nail-right"></span>
+        <h1 class="app-logo-title">Secret Treehouse Diary</h1>
+        <p class="wood-sign-sub" id="lockSubtitle">No Snoopers Allowed! Enter Your Magic Code</p>
+      </div>
+
+      <!-- Treehouse Door Card -->
+      <section class="treehouse-door" id="treehouseDoor">
+        <div class="door-plank plank-1"></div>
+        <div class="door-plank plank-2"></div>
+        <div class="door-plank plank-3"></div>
+
+        <!-- Status Banner (e.g. Auto-locked message) -->
+        <div id="lockNoticeBanner" class="lock-notice hidden" role="status"></div>
+
+        <!-- Cute Animated Padlock Character -->
+        <div class="padlock-stage">
+          <div class="padlock-character" id="padlockCharacter" aria-hidden="true">
+            <svg class="padlock-svg" viewBox="0 0 160 170">
+              <!-- Shackle -->
+              <path class="padlock-shackle" d="M46 74 V46 C46 24 61 12 80 12 C99 12 114 24 114 46 V74" fill="none" stroke="#2B2D42" stroke-width="18" stroke-linecap="round" />
+              <path class="padlock-shackle-inner" d="M46 74 V46 C46 24 61 12 80 12 C99 12 114 24 114 46 V74" fill="none" stroke="#4ECDC4" stroke-width="10" stroke-linecap="round" />
+              <!-- Padlock Body -->
+              <rect x="26" y="68" width="108" height="88" rx="24" fill="#FFD166" stroke="#2B2D42" stroke-width="5" />
+              <!-- Highlight -->
+              <path d="M40 86 Q40 78 52 78 H76" fill="none" stroke="#FFFDF7" stroke-width="5" stroke-linecap="round" opacity="0.7" />
+              <!-- Eyes -->
+              <g class="padlock-eyes">
+                <circle cx="58" cy="102" r="7" fill="#2B2D42" />
+                <circle cx="56" cy="99" r="2.5" fill="#FFFDF7" />
+                <circle cx="102" cy="102" r="7" fill="#2B2D42" />
+                <circle cx="100" cy="99" r="2.5" fill="#FFFDF7" />
+              </g>
+              <!-- Rosy Cheeks -->
+              <circle cx="44" cy="112" r="6" fill="#FF6B6B" opacity="0.6" />
+              <circle cx="116" cy="112" r="6" fill="#FF6B6B" opacity="0.6" />
+              <!-- Keyhole Nose / Smile -->
+              <circle cx="80" cy="116" r="8" fill="#2B2D42" />
+              <path d="M76 120 L74 136 H86 L84 120 Z" fill="#2B2D42" />
+              <path class="padlock-smile" d="M64 134 Q80 144 96 134" fill="none" stroke="#2B2D42" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <!-- Magical Key Badge -->
+          <svg class="magic-key-badge" viewBox="0 0 80 80" aria-hidden="true">
+            <g transform="rotate(-22 40 40)" stroke="#2B2D42" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+              <circle cx="24" cy="40" r="14" fill="#A06CD5" />
+              <circle cx="24" cy="40" r="5" fill="#FFFDF7" />
+              <rect x="36" y="36" width="32" height="8" rx="4" fill="#FFD166" />
+              <rect x="52" y="44" width="6" height="10" rx="2" fill="#FFD166" />
+              <rect x="61" y="44" width="6" height="7" rx="2" fill="#FFD166" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Setup Prompt / Step Pill -->
+        <div id="setupBanner" class="setup-banner hidden">
+          <span class="sparkle-pill">First Time? Set Your Secret Code!</span>
+          <p id="setupStepText" class="setup-step-text">Choose a 4-digit secret code only you know.</p>
+          <div id="setupNameRow" class="setup-name-row">
+            <label for="keeperNameInput" class="sr-only">Your Treehouse Nickname (optional)</label>
+            <input type="text" id="keeperNameInput" maxlength="24" placeholder="Your secret nickname (e.g. Captain Star)" class="storybook-input compact-input" />
+          </div>
+        </div>
+
+        <!-- 4-Digit PIN Dots -->
+        <div class="pin-dots" id="pinDots" aria-label="4-digit PIN progress">
+          <span class="pin-dot" data-index="0"></span>
+          <span class="pin-dot" data-index="1"></span>
+          <span class="pin-dot" data-index="2"></span>
+          <span class="pin-dot" data-index="3"></span>
+        </div>
+
+        <p id="pinFeedback" class="pin-feedback" aria-live="polite">Tap 4 magic numbers!</p>
+
+        <!-- Chunky Storybook Keypad -->
+        <div class="keypad" role="group" aria-label="Secret Code Keypad">
+          <button type="button" class="key-btn" data-digit="1">1</button>
+          <button type="button" class="key-btn" data-digit="2">2</button>
+          <button type="button" class="key-btn" data-digit="3">3</button>
+          <button type="button" class="key-btn" data-digit="4">4</button>
+          <button type="button" class="key-btn" data-digit="5">5</button>
+          <button type="button" class="key-btn" data-digit="6">6</button>
+          <button type="button" class="key-btn" data-digit="7">7</button>
+          <button type="button" class="key-btn" data-digit="8">8</button>
+          <button type="button" class="key-btn" data-digit="9">9</button>
+          <button type="button" class="key-btn key-action" id="pinClearBtn" title="Clear">Clear</button>
+          <button type="button" class="key-btn" data-digit="0">0</button>
+          <button type="button" class="key-btn key-action" id="pinBackBtn" title="Backspace" aria-label="Backspace">&#9003;</button>
+        </div>
+
+        <!-- Setup Restart / Forgot Info -->
+        <div class="lock-footer-actions">
+          <button type="button" id="restartSetupBtn" class="text-link-btn hidden">Start Code Setup Over</button>
+          <button type="button" id="lockedRestoreBtn" class="text-link-btn">Restore from Secret Backup</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       VIEW 2: DECOY SCREEN (FUN SPACE FACTS & MATH QUIZ)
+       ========================================================= -->
+  <section id="decoyScreen" class="screen decoy-screen hidden" aria-label="Fun Space Facts and Math Quiz">
+    <header class="decoy-header">
+      <div class="decoy-brand">
+        <span class="decoy-rocket" aria-hidden="true">&#128640;</span>
+        <div>
+          <h1>Cosmic Kids Academy</h1>
+          <p>Fun Space Facts &amp; Daily Math Warm-Up</p>
+        </div>
+      </div>
+      <div class="decoy-header-right">
+        <span class="decoy-score-pill">Quiz Score: <strong id="decoyScore">0</strong></span>
+        <button type="button" id="decoyReturnBtn" class="decoy-subtle-btn" title="Return to Diary Lock">&#128274;</button>
+      </div>
+    </header>
+
+    <div class="decoy-grid">
+      <!-- Space Facts Card -->
+      <article class="decoy-card">
+        <div class="decoy-card-badge">Space Fact of the Moment</div>
+        <h2 id="spaceFactTitle">Saturn's Giant Rings</h2>
+        <p id="spaceFactBody">Saturn's famous rings are made of billions of chunks of ice and rock—some as tiny as grains of sand and others as big as houses!</p>
+        <button type="button" id="nextSpaceFactBtn" class="decoy-btn">Next Cool Fact &#10140;</button>
+      </article>
+
+      <!-- Interactive Math Quiz Card -->
+      <article class="decoy-card">
+        <div class="decoy-card-badge decoy-badge-blue">Quick Space Math Quiz</div>
+        <h2 id="mathQuestionText">If a rocket flies 12 miles per second for 3 seconds, how many miles does it travel?</h2>
+        <div id="mathOptions" class="decoy-options"></div>
+        <p id="mathFeedback" class="decoy-feedback"></p>
+        <button type="button" id="nextMathBtn" class="decoy-btn decoy-btn-alt">New Math Puzzle</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 3: UNLOCKED SECRET TREEHOUSE DIARY APP
+       ========================================================= -->
+  <div id="diaryApp" class="screen diary-app hidden" aria-label="Unlocked Secret Treehouse Diary">
+    <!-- Top Storybook Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="mini-treehouse-badge" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="38" height="38">
+            <circle cx="24" cy="18" r="14" fill="#4ECDC4" stroke="#2B2D42" stroke-width="3" />
+            <rect x="13" y="21" width="22" height="19" rx="4" fill="#FFD166" stroke="#2B2D42" stroke-width="3" />
+            <polygon points="9,23 24,11 39,23" fill="#FF6B6B" stroke="#2B2D42" stroke-width="3" stroke-linejoin="round" />
+            <rect x="20" y="28" width="8" height="12" rx="3" fill="#A06CD5" stroke="#2B2D42" stroke-width="2.5" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="topbar-title">Secret Treehouse Diary</h1>
+          <p class="topbar-greeting" id="keeperGreeting">Welcome back, Diary Keeper!</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="privacy-pill" title="Everything is encrypted and saved only on your device">
+          <span class="dot-online"></span>
+          <span>100% Local &amp; Locked</span>
+        </div>
+
+        <button type="button" id="lockNowBtn" class="btn btn-sky btn-sm" title="Lock diary right away">
+          <span>&#128274; Lock</span>
+        </button>
+
+        <!-- Quick-Hide Panic Button -->
+        <button type="button" id="quickHideBtn" class="btn btn-coral btn-panic" title="Instantly hide diary & switch to Space Quiz (Esc)">
+          <svg class="ghost-icon" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+            <path d="M7 27 V15 C7 8 11 4 16 4 C21 4 25 8 25 15 V27 L21 24 L18 27 L16 24 L14 27 L11 24 Z" fill="#FFFDF7" stroke="#2B2D42" stroke-width="2.5" stroke-linejoin="round" />
+            <circle cx="13" cy="14" r="2" fill="#2B2D42" />
+            <circle cx="19" cy="14" r="2" fill="#2B2D42" />
+          </svg>
+          <span>Quick Hide!</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Open Storybook Shell with Side Tabs -->
+    <div class="storybook-stage">
+      <!-- Colorful Bookmark Tabs -->
+      <nav class="book-tabs" aria-label="Diary Sections">
+        <button type="button" class="book-tab active" data-tab="write" id="tabWrite">
+          <span class="tab-emoji">&#9998;</span>
+          <span>Write Page</span>
+        </button>
+        <button type="button" class="book-tab" data-tab="bookshelf" id="tabBookshelf">
+          <span class="tab-emoji">&#128218;</span>
+          <span>Bookshelf <em class="tab-count" id="entryCountBadge">0</em></span>
+        </button>
+        <button type="button" class="book-tab" data-tab="backup" id="tabBackup">
+          <span class="tab-emoji">&#128273;</span>
+          <span>Secret Vault</span>
+        </button>
+      </nav>
+
+      <!-- =====================================================
+           TAB 1: OPEN TWO-PAGE STORYBOOK EDITOR
+           ===================================================== -->
+      <section id="panelWrite" class="book-panel active" aria-label="Write Journal Entry">
+        <div class="hardcover-shell">
+          <div class="open-book" id="openBook">
+            <!-- Dynamic Washi Tape Corners on the Page -->
+            <div class="washi-tape washi-top-left" id="editorWashiTL" aria-hidden="true"></div>
+            <div class="washi-tape washi-top-right" id="editorWashiTR" aria-hidden="true"></div>
+
+            <!-- LEFT PAGE: Metadata, Mood Stamp, Washi & Theme -->
+            <div class="book-page left-page">
+              <div class="page-doodle-corner" id="themeDoodleBadge" aria-hidden="true"></div>
+
+              <div class="page-header-row">
+                <label class="date-ribbon" title="Click to change entry date">
+                  <span aria-hidden="true">&#128197;</span>
+                  <span id="entryDateDisplay">Today</span>
+                  <input type="date" id="entryDateInput" class="date-hidden-picker" aria-label="Entry Date" />
+                </label>
+                <button type="button" id="favoriteBtn" class="star-fav-btn" aria-pressed="false" title="Mark as Favorite Memory">
+                  <svg viewBox="0 0 32 32" width="24" height="24">
+                    <polygon points="16,3 20,11 29,12 22,18 24,28 16,23 8,28 10,18 3,12 12,11" fill="currentColor" stroke="#2B2D42" stroke-width="2.5" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Title Input -->
+              <div class="field-group">
+                <label for="entryTitleInput" class="storybook-label">Chapter Title</label>
+                <input type="text" id="entryTitleInput" class="storybook-input title-input" maxlength="80" placeholder="The Mystery of the Secret Acorn..." />
+              </div>
+
+              <!-- Stamped Mood & Weather Showcase on the Page -->
+              <div class="stamp-pad-preview">
+                <div class="stamped-sticker-slot" id="stampedMoodSlot">
+                  <div class="stamped-sticker-inner" id="stampedMoodSvg"></div>
+                  <span class="stamped-label" id="stampedMoodLabel">Happy Sun</span>
+                </div>
+                <div class="weather-badge-slot">
+                  <span class="weather-mini-label">Sky Outside:</span>
+                  <div class="weather-chips" id="weatherPicker" role="group" aria-label="Weather"></div>
+                </div>
+              </div>
+
+              <!-- Mood Sticker Tray -->
+              <div class="field-group">
+                <span class="storybook-label">Stamp Your Mood Sticker!</span>
+                <div class="mood-grid" id="moodPicker" role="group" aria-label="Mood Stickers"></div>
+              </div>
+
+              <!-- Washi Tape & Page Theme Customizers -->
+              <div class="customizer-split">
+                <div class="field-group">
+                  <span class="storybook-label">Washi Tape Corners</span>
+                  <div class="washi-grid" id="washiPicker" role="group" aria-label="Washi Tape Style"></div>
+                </div>
+                <div class="field-group">
+                  <span class="storybook-label">Page World Theme</span>
+                  <div class="theme-grid" id="themePicker" role="group" aria-label="Page Theme"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CENTER SPIRAL / STITCHED SPINE -->
+            <div class="book-spine" aria-hidden="true">
+              <div class="spine-stitch"></div>
+              <div class="spine-rings">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <!-- RIGHT PAGE: Lined Journal Paper & Save Actions -->
+            <div class="book-page right-page">
+              <div class="right-page-top">
+                <label for="entryBodyInput" class="storybook-label">Dear Treehouse Diary...</label>
+                <button type="button" id="promptSparkBtn" class="btn btn-lavender btn-xs">
+                  &#10024; Story Idea!
+                </button>
+              </div>
+
+              <div id="promptBubble" class="prompt-bubble hidden">
+                <span id="promptBubbleText"></span>
+                <button type="button" id="usePromptBtn" class="prompt-use-btn">Add to Page</button>
+              </div>
+
+              <div class="lined-paper-wrap">
+                <div class="margin-line" aria-hidden="true"></div>
+                <textarea id="entryBodyInput" class="lined-textarea" placeholder="Write your secret adventure, funny thoughts, dreams, or doodles in words..."></textarea>
+              </div>
+
+              <div class="right-page-footer">
+                <div class="word-pill">
+                  <span id="wordCountDisplay">0 words</span>
+                  <span id="editingBadge" class="editing-pill hidden">Editing Memory</span>
+                </div>
+                <div class="editor-btn-row">
+                  <button type="button" id="newPageBtn" class="btn btn-cream btn-sm">New Blank Page</button>
+                  <button type="button" id="saveEntryBtn" class="btn btn-yellow">
+                    &#128214; Save Entry!
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TAB 2: PAST ENTRIES BOOKSHELF
+           ===================================================== -->
+      <section id="panelBookshelf" class="book-panel hidden" aria-label="Past Entries Bookshelf">
+        <div class="bookshelf-board">
+          <div class="bookshelf-toolbar">
+            <div class="search-box-wrap">
+              <span class="search-icon" aria-hidden="true">&#128269;</span>
+              <input type="search" id="searchInput" class="storybook-input search-input" placeholder="Search secret memories, titles, or words..." />
+            </div>
+            <div class="filter-pills">
+              <select id="moodFilterSelect" class="storybook-select" aria-label="Filter by mood">
+                <option value="all">All Moods</option>
+              </select>
+              <select id="themeFilterSelect" class="storybook-select" aria-label="Filter by page theme">
+                <option value="all">All Themes</option>
+              </select>
+              <button type="button" id="favFilterBtn" class="btn btn-cream btn-sm" aria-pressed="false">&#11088; Favorites</button>
+            </div>
+          </div>
+
+          <div id="bookshelfGrid" class="bookshelf-grid"></div>
+
+          <div id="emptyShelfState" class="empty-shelf hidden">
+            <svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+              <rect x="24" y="22" width="72" height="78" rx="10" fill="#FFD166" stroke="#2B2D42" stroke-width="4" />
+              <rect x="24" y="22" width="14" height="78" rx="4" fill="#FF6B6B" stroke="#2B2D42" stroke-width="4" />
+              <circle cx="65" cy="54" r="14" fill="#FFFDF7" stroke="#2B2D42" stroke-width="3" />
+              <polygon points="65,44 68,51 75,52 70,57 71,64 65,60 59,64 60,57 55,52 62,51" fill="#4ECDC4" stroke="#2B2D42" stroke-width="2" />
+            </svg>
+            <h3>Your Bookshelf Is Waiting for Stories!</h3>
+            <p>Write your first secret memory on the Write Page tab and stamp a cute mood sticker on it.</p>
+            <button type="button" id="goWriteFromEmptyBtn" class="btn btn-coral">&#9998; Write First Entry</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TAB 3: SECRET VAULT (BACKUP EXPORT / RESTORE / PIN)
+           ===================================================== -->
+      <section id="panelBackup" class="book-panel hidden" aria-label="Secret Vault and Backups">
+        <div class="vault-grid">
+          <!-- Export Password-Protected Backup -->
+          <article class="vault-card">
+            <div class="washi-tape washi-mini washi-stripes"></div>
+            <div class="vault-icon">&#128230;</div>
+            <h2>Export Secret Backup</h2>
+            <p>Download a password-locked <code>.treehouse</code> file with all your entries so you never lose your diary.</p>
+            <div class="field-group">
+              <label for="exportPwdInput" class="storybook-label">Backup Password</label>
+              <input type="password" id="exportPwdInput" class="storybook-input" placeholder="Create a strong backup password" />
+            </div>
+            <div class="field-group">
+              <label for="exportPwdConfirmInput" class="storybook-label">Confirm Password</label>
+              <input type="password" id="exportPwdConfirmInput" class="storybook-input" placeholder="Type backup password again" />
+            </div>
+            <button type="button" id="exportBackupBtn" class="btn btn-sky">&#11015; Download Encrypted Backup</button>
+          </article>
+
+          <!-- Restore Backup -->
+          <article class="vault-card">
+            <div class="washi-tape washi-mini washi-dots"></div>
+            <div class="vault-icon">&#128194;</div>
+            <h2>Restore Saved Backup</h2>
+            <p>Pick your saved <code>.treehouse</code> backup file and enter its password to bring your stories back.</p>
+            <div class="field-group">
+              <label for="restoreFileInput" class="storybook-label">Choose Backup File</label>
+              <input type="file" id="restoreFileInput" accept=".treehouse,.json" class="storybook-file-input" />
+            </div>
+            <div class="field-group">
+              <label for="restorePwdInput" class="storybook-label">Backup Password</label>
+              <input type="password" id="restorePwdInput" class="storybook-input" placeholder="Enter password for this backup" />
+            </div>
+            <div class="field-group">
+              <label for="restoreModeSelect" class="storybook-label">Restore Mode</label>
+              <select id="restoreModeSelect" class="storybook-select">
+                <option value="merge">Merge with current entries (safe)</option>
+                <option value="replace">Replace all current entries</option>
+              </select>
+            </div>
+            <button type="button" id="restoreBackupBtn" class="btn btn-yellow">&#10024; Unlock &amp; Restore</button>
+          </article>
+
+          <!-- Change PIN & Privacy Info -->
+          <article class="vault-card">
+            <div class="washi-tape washi-mini washi-stars"></div>
+            <div class="vault-icon">&#128272;</div>
+            <h2>Secret Code &amp; Privacy</h2>
+            <p>Change your 4-digit treehouse PIN. All entries are automatically re-encrypted under your new code.</p>
+            <div class="field-group">
+              <label for="oldPinInput" class="storybook-label">Current 4-Digit Code</label>
+              <input type="password" inputmode="numeric" maxlength="4" id="oldPinInput" class="storybook-input" placeholder="••••" />
+            </div>
+            <div class="field-group">
+              <label for="newPinInput" class="storybook-label">New 4-Digit Code</label>
+              <input type="password" inputmode="numeric" maxlength="4" id="newPinInput" class="storybook-input" placeholder="••••" />
+            </div>
+            <button type="button" id="changePinBtn" class="btn btn-lavender">Update Secret Code</button>
+
+            <hr class="vault-divider" />
+            <button type="button" id="eraseAllBtn" class="btn btn-coral btn-sm">&#128465; Erase Everything &amp; Reset Diary</button>
+          </article>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STORYBOOK MODAL (CONFIRMATIONS & LOCKED RESTORE)
+       ========================================================= -->
+  <div id="storybookModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="washi-tape washi-mini washi-stripes"></div>
+      <h2 id="modalTitle">Notice</h2>
+      <p id="modalMessage"></p>
+      <div id="modalExtraContent"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+       ========================================================= -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
