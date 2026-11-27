@@ -700,7 +700,7 @@ body.theme-rainy {
   max-width: 960px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 22px;
 }
 
@@ -1022,7 +1022,7 @@ body.theme-rainy {
 
 .left-page {
   border-radius: 17px 0 0 17px;
-  padding-bottom: 52px;
+  padding-bottom: 72px;
   box-shadow: inset -12px 0 18px -12px rgba(43, 45, 66, 0.16);
 }
 
@@ -1555,7 +1555,7 @@ body.theme-rainy {
 
 .bookshelf-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 265px), 1fr));
   gap: 22px;
 }
 
@@ -1695,7 +1695,7 @@ body.theme-rainy {
 
 .vault-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
   gap: 22px;
 }
 
@@ -1869,8 +1869,17 @@ body.theme-rainy {
 }
 
 @media (max-width: 600px) {
+  .diary-app {
+    padding: 12px 10px 36px;
+  }
+
   .topbar {
     padding: 12px 14px;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    justify-content: flex-end;
   }
 
   .privacy-pill {
@@ -1879,12 +1888,18 @@ body.theme-rainy {
 
   .book-tabs {
     padding-left: 6px;
-    gap: 6px;
+    padding-right: 6px;
+    gap: 5px;
+    flex-wrap: nowrap;
   }
 
   .book-tab {
-    padding: 8px 12px 10px;
-    font-size: 0.9rem;
+    flex: 1;
+    justify-content: center;
+    padding: 8px 6px 10px;
+    font-size: 0.78rem;
+    gap: 4px;
+    white-space: nowrap;
   }
 
   .hardcover-shell {
@@ -1896,12 +1911,60 @@ body.theme-rainy {
     padding: 18px 14px;
   }
 
+  .left-page {
+    padding-bottom: 72px;
+  }
+
+  .stamp-pad-preview {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stamped-sticker-slot {
+    align-self: center;
+  }
+
   .customizer-split {
     grid-template-columns: 1fr;
   }
 
   .mood-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .lined-paper-wrap,
+  .lined-textarea {
+    min-height: 270px;
+  }
+
+  .storybook-input,
+  .storybook-select {
+    font-size: 1rem;
+  }
+
+  .bookshelf-board {
+    padding: 16px 14px;
+  }
+
+  .decoy-screen {
+    padding: 12px;
+  }
+
+  .decoy-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .decoy-header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .toast-container {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    align-items: center;
   }
 
   .bg-cloud-1,
